@@ -3,896 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>羽球社分帳</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%B8%3C/text%3E%3C/svg%3E">
+<title>羽球社｜每週分帳</title>
 <style>
-:root{
-  --bg:#f2f6f3;
-  --bg-grad:radial-gradient(1100px 520px at 105% -10%,#d8f1e2 0%,transparent 60%),radial-gradient(800px 460px at -10% 8%,#eaf3d8 0%,transparent 55%);
-  --card:#fff;
-  --soft:#f5f9f6;
-  --ink:#12211b;
-  --muted:#5f7369;
-  --line:#e1eae4;
-  --accent:#0e7a5c;
-  --accent-strong:#0a6249;
-  --accent-soft:#e2f5ec;
-  --on-accent:#fff;
-  --amber:#9c5a0e;
-  --amber-soft:#fdf1db;
-  --danger:#b42318;
-  --danger-soft:#fdecea;
-  --radius:20px;
-  --shadow:0 1px 2px rgba(18,33,27,.05),0 18px 40px -26px rgba(18,33,27,.28);
-  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0b1411;
-    --bg-grad:radial-gradient(1000px 520px at 105% -10%,#123c2d 0%,transparent 60%),radial-gradient(800px 460px at -10% 8%,#1b2f1c 0%,transparent 55%);
-    --card:#121e19;
-    --soft:#172620;
-    --ink:#e9f2ee;
-    --muted:#93a89e;
-    --line:#22352c;
-    --accent:#3ddc9b;
-    --accent-strong:#6ff0b8;
-    --accent-soft:#123024;
-    --on-accent:#062018;
-    --amber:#f0c078;
-    --amber-soft:#2e2413;
-    --danger:#ff938a;
-    --danger-soft:#2f1a17;
-    --shadow:0 1px 2px rgba(0,0,0,.45),0 24px 50px -32px rgba(0,0,0,.85);
-  }
-}
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;font-family:var(--font);color:var(--ink);background-color:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;line-height:1.5;-webkit-font-smoothing:antialiased}
-::selection{background:var(--accent-soft);color:var(--ink)}
-.wrap{max-width:1100px;margin:0 auto;padding:30px 18px 56px}
-.top{margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:14px}
-.logo{width:52px;height:52px;flex:none;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center;font-size:26px;box-shadow:inset 0 0 0 1px var(--line)}
-.eyebrow{margin:0 0 1px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
-h1{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.2}
-.tagline{margin:10px 0 0;max-width:62ch;font-size:14px;color:var(--muted)}
-.grid{display:grid;gap:16px}
-@media(min-width:960px){
-  .grid{grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);align-items:start;gap:18px}
-  .result-col{align-self:start}
-}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}
-.card+.card{margin-top:16px}
-@media(min-width:600px){.card{padding:23px}}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.card-head h2{margin:0;font-size:15px;letter-spacing:.01em}
-.hint{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted)}
-.field{display:block;margin-top:12px}
-.field>span{display:block;margin-bottom:6px;font-size:12.5px;font-weight:600;color:var(--muted)}
-.field>span small{font-weight:400;opacity:.8}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-input[type=text],input[type=number],select{
-  width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;
-  background:var(--card);color:var(--ink);font:inherit;font-size:15px;
-  transition:border-color .15s,box-shadow .15s,background-color .15s;
-}
-select{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%237a8c83' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
-select:disabled{opacity:.55}
-input::placeholder{color:var(--muted);opacity:.75}
-input[type=text]:focus,input[type=number]:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-input[type=number]{-moz-appearance:textfield;appearance:textfield}
-input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-option{background:var(--card);color:var(--ink)}
-.money{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);transition:border-color .15s,box-shadow .15s}
-.money:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.money>span{padding-left:12px;font-size:12.5px;color:var(--muted)}
-.money input{border:0;background:transparent;box-shadow:none!important;padding-left:6px}
-.calc-box{display:flex;align-items:center;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.calc-box strong{font-size:15px;font-variant-numeric:tabular-nums}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border:1px solid transparent;border-radius:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s,color .15s;white-space:nowrap}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--accent);color:var(--on-accent)}
-.btn.primary:hover{background:var(--accent-strong)}
-.btn.primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-.btn:focus-visible,.link-btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.add-row{display:flex;gap:8px}
-.add-row input{flex:1;min-width:0}
-.empty{margin-top:12px;padding:20px 16px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;font-size:13px;color:var(--muted)}
-.empty p{margin:0 0 10px}
-</style>
-<style>
-.count-pill{padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:12px;color:var(--muted)}
-.count-pill b{color:var(--ink);font-size:13px}
-.people-edit{list-style:none;margin:12px 0 0;padding:0}
-.person-edit{display:flex;align-items:center;gap:7px;padding:4px 0;border-top:1px solid var(--line)}
-.person-edit:first-child{border-top:0;padding-top:0}
-.idx{width:18px;flex:none;text-align:right;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.name-input{flex:1;min-width:0;height:38px!important;padding:0 8px!important;border-color:transparent!important;background:transparent!important;font-size:14.5px!important;box-shadow:none!important}
-.name-input:hover{background:var(--soft)!important}
-.name-input:focus{background:var(--card)!important;border-color:var(--accent-soft)!important;box-shadow:0 0 0 3px var(--accent-soft)!important}
-.new-toggle{display:inline-flex;align-items:center;cursor:pointer;flex:none;-webkit-user-select:none;user-select:none}
-.new-toggle input{position:absolute;opacity:0;width:1px;height:1px}
-.new-toggle span{padding:4px 9px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:700;color:var(--muted);transition:background-color .15s,color .15s,border-color .15s}
-.new-toggle input:checked+span{background:var(--amber-soft);color:var(--amber);border-color:transparent}
-.new-toggle input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-.remove{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:19px;line-height:1;cursor:pointer;transition:background-color .15s,color .15s}
-.remove:hover{background:var(--danger-soft);color:var(--danger)}
-.payer-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:12px;padding:9px 0}
-.payer-row+.payer-row{border-top:1px solid var(--line)}
-.payer-label{font-size:13px;font-weight:600;min-width:0}
-.payer-label b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
-.payer-hint{margin-top:10px}
-.total-block{padding:16px 17px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,var(--accent-soft),var(--soft))}
-.total-block .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
-.total-amount{display:block;margin:2px 0 3px;font-size:38px;line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.breakdown{font-size:12.5px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin:12px 0 0}
-.stats>div{min-width:0;padding:9px 6px;border:1px solid var(--line);border-radius:13px;background:var(--soft);text-align:center}
-.stats b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px;font-variant-numeric:tabular-nums}
-.stats span{font-size:11px;color:var(--muted)}
-.stats #statPer{font-size:clamp(11px,4vw,16px);letter-spacing:-.01em}
-.round-note{margin:8px 2px 0;font-size:11.5px;color:var(--muted)}
-.notice{margin-top:11px;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.55}
-.notice.info{background:var(--accent-soft);color:var(--accent)}
-.notice.warn{background:var(--amber-soft);color:var(--amber)}
-.section-title{display:flex;align-items:center;gap:7px;margin:20px 0 0;font-size:13px;letter-spacing:.02em}
-.section-title::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.people-view{list-style:none;margin:0;padding:0}
-.person{padding:11px 0;border-top:1px solid var(--line)}
-.person:first-child{border-top:0;padding-top:6px}
-.p-name-row{display:flex;align-items:center;gap:8px;min-width:0}
-.p-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px;font-weight:650}
-.badge{flex:none;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
-.badge.new{background:var(--amber-soft);color:var(--amber)}
-.p-share{display:flex;align-items:baseline;gap:6px;flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
-.p-share small{font-size:10.5px;color:var(--muted)}
-.p-share b{font-size:15px}
-.p-share s{font-size:12px;color:var(--muted)}
-.p-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.net.pos{color:var(--accent);font-weight:650}
-.net.neg{color:var(--danger);font-weight:650}
-.transfers{list-style:none;margin:8px 0 0;padding:2px 12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
-.transfers li{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
-.transfers li:first-child{border-top:0}
-.t-name{max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.t-arrow{flex:none;color:var(--muted)}
-.transfers b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
-.transfers .settled{justify-content:center;padding:14px 0;font-size:13px;color:var(--muted)}
-.wide{width:100%;margin-top:16px;min-height:46px}
-.copy-hint{margin:7px 0 0;font-size:11px;text-align:center;color:var(--muted)}
-.how{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-.how summary{cursor:pointer;font-weight:600}
-.how p{margin:6px 0 0;line-height:1.7}
-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:26px;font-size:11.5px;color:var(--muted)}
-footer .actions{display:flex;align-items:center;gap:6px}
-.link-btn{padding:5px 2px;border:0;background:none;font:inherit;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.link-btn:hover{color:var(--ink)}
-.link-btn.danger:hover{color:var(--danger)}
-.dot{opacity:.45}
-.toast{position:fixed;left:50%;bottom:24px;z-index:60;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:999px;background:#14231d;color:#fff;font-size:13px;text-align:center;box-shadow:0 14px 32px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .2s,transform .2s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media (prefers-color-scheme:dark){.toast{background:#e9f2ee;color:#0b1411}}
-@media (max-width:380px){.total-amount{font-size:32px}.wrap{padding:22px 14px 48px}h1{font-size:23px}}
-@media print{
-  body{background:#fff;background-image:none}
-  .no-print,.how,footer .actions,.toast{display:none!important}
-  .wrap{max-width:none;padding:0}
-  .grid{display:block}
-  .result-col{position:static}
-  .card{box-shadow:none;border-color:#ddd;break-inside:avoid}
-}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f4ec; color: #172e28; font: 16px/1.55 system-ui, sans-serif; }
+main { max-width: 960px; margin: auto; padding: 56px 20px; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0; letter-spacing: -.04em; }
+header p { color: #496057; margin-bottom: 28px; }
+.layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.panel { background: #fff; border-radius: 20px; padding: clamp(18px, 4vw, 28px); border: 1px solid #dee4d9; }
+h2 { font-size: 1.25rem; margin: 0 0 18px; }
+.fields, .rates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.wide { grid-column: 1 / -1; }
+label { display: block; font-weight: 650; }
+input { width: 100%; padding: 9px 10px; margin-top: 5px; border-radius: 9px; border: 1px solid #829a8e; font: inherit; color: inherit; }
+small { display: block; color: #496057; margin-top: 4px; }
+button { width: 100%; margin-top: 20px; padding: 11px; border: 0; border-radius: 10px; background: #20634b; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+:focus-visible { outline: 3px solid #a96d0b; outline-offset: 3px; }
+.summary { background: #17392f; color: #f8fff5; border-color: #17392f; }
+.rates div { background: #244a3e; padding: 12px; border-radius: 12px; }
+.rates dd { font-size: clamp(1.2rem, 4vw, 1.8rem); color: #dcf494; font-weight: 750; overflow-wrap: anywhere; }
+dl { margin: 0; }
+dd { margin: 0; text-align: right; }
+.rates dd { text-align: left; }
+.breakdown { margin-top: 18px; }
+.breakdown div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid #47685d; }
+.breakdown dd { overflow-wrap: anywhere; min-width: 0; }
+#tail-note, #status { color: #d9e9e0; font-size: .875rem; margin: 12px 0 0; }
+#status:focus { outline-color: #dcf494; }
+@media (max-width: 680px) { main { padding-top: 32px; } .layout { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<noscript><p style="margin:0;padding:14px 18px;background:#fdf1db;color:#7a4a0c;font-family:sans-serif;font-size:14px">這個頁面需要 JavaScript 才能計算分帳，請開啟瀏覽器的 JavaScript。</p></noscript>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">🏸</div>
-      <div>
-        <p class="eyebrow">每週結算</p>
-        <h1>羽球社分帳</h1>
-      </div>
-    </div>
-    <p class="tagline">不用一筆一筆記帳。填這週的場地費和球數，選好出席的人，馬上知道每人要付多少、誰該轉給誰。</p>
+<main>
+  <header>
+    <h1>羽球社每週分帳</h1>
+    <p>填入本週的場地、用球和出席資料，就能算出每人應付金額。</p>
   </header>
-
-  <div class="grid">
-    <div class="col form-col no-print">
-      <section class="card" aria-labelledby="costTitle">
-        <div class="card-head"><h2 id="costTitle">本週費用</h2><span class="hint">單位：新台幣</span></div>
-        <label class="field">
-          <span>週次／日期 <small>選填</small></span>
-          <input id="week" type="text" maxlength="60" autocomplete="off" placeholder="例如 12/06（六）19:00–21:00">
-        </label>
-        <div class="row2">
-          <label class="field">
-            <span>場地費總額</span>
-            <div class="money"><span>NT$</span><input id="court" type="number" min="0" step="1" inputmode="numeric" placeholder="2800"></div>
-          </label>
-          <label class="field">
-            <span>球數（顆）</span>
-            <input id="ballCount" type="number" min="0" step="1" inputmode="decimal" placeholder="6">
-          </label>
-        </div>
-        <div class="row2">
-          <label class="field">
-            <span>球單價（每顆）</span>
-            <div class="money"><span>NT$</span><input id="ballPrice" type="number" min="0" step="1" inputmode="decimal" placeholder="80"></div>
-          </label>
-          <div class="field">
-            <span>球費小計</span>
-            <div class="calc-box"><strong id="ballCost">NT$0</strong></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="peopleTitle">
-        <div class="card-head"><h2 id="peopleTitle">出席名單</h2><span class="count-pill"><b id="countN">0</b> 人</span></div>
-        <form class="add-row" id="addForm" autocomplete="off">
-          <input id="nameInput" type="text" maxlength="300" placeholder="輸入名字，可一次貼多人（逗號或換行）" aria-label="新增出席者名字">
-          <button class="btn primary" type="submit">加入</button>
-        </form>
-        <ul class="people-edit" id="list" aria-label="出席者名單"></ul>
-        <div class="empty" id="emptyList">
-          <p>還沒有人。把這週有來的人加進來，或先載入示範資料看看。</p>
-          <button class="btn ghost" type="button" id="demoBtn">載入示範資料</button>
-        </div>
-        <p class="hint" style="margin-top:10px">勾選「新人」表示第一次來、本週免費；少收的錢由其他人平均分攤。</p>
-      </section>
-
-      <section class="card" aria-labelledby="payerTitle">
-        <div class="card-head"><h2 id="payerTitle">誰先墊錢</h2><span class="hint">沒墊錢可不填</span></div>
-        <div class="payer-row">
-          <div class="payer-label">場地費<b id="courtPayerAmt">NT$0</b></div>
-          <select id="courtPayer" aria-label="場地費墊付人"></select>
-        </div>
-        <div class="payer-row">
-          <div class="payer-label">球費<b id="ballPayerAmt">NT$0</b></div>
-          <select id="ballPayer" aria-label="球費墊付人"></select>
-        </div>
-        <p class="hint payer-hint" id="payerHint">先加入出席者，才能指定誰先墊錢。</p>
-      </section>
-    </div>
-
-    <aside class="col result-col">
-      <section class="card results" aria-labelledby="resultTitle">
-        <h2 id="resultTitle" class="sr-only">結算結果</h2>
-        <div class="total-block">
-          <span class="label">本週總費用</span>
-          <strong class="total-amount" id="totalAmount">NT$0</strong>
-          <span class="breakdown" id="breakdown">場地 NT$0 ＋ 球 0 顆 × NT$80</span>
-        </div>
-        <div class="stats">
-          <div><b id="statN">0</b><span>出席人數</span></div>
-          <div><b id="statM">0</b><span>分攤人數</span></div>
-          <div><b id="statPer">—</b><span>每人約</span></div>
-        </div>
-        <p class="round-note" id="roundNote" hidden></p>
-        <div class="notice info" id="notice">加入出席者後，這裡會自動算出每人要付多少。</div>
-        <div id="resultsBody" hidden>
-          <h3 class="section-title">每人應付</h3>
-          <ul class="people-view" id="peopleList"></ul>
-          <h3 class="section-title">誰轉給誰</h3>
-          <ul class="transfers" id="transfers"></ul>
-        </div>
-        <button class="btn primary wide" type="button" id="copyBtn" disabled>複製結算結果</button>
-        <p class="copy-hint no-print">貼到群組，大家就知道要付多少</p>
-        <details class="how">
-          <summary>怎麼算的？</summary>
-          <p>總費用＝場地費＋球數×球單價。新人首次免費，少收的錢由其他出席者平均分攤；除不盡的 1 元尾差，由名單前面的人多付。</p>
-        </details>
-      </section>
-    </aside>
+  <div class="layout">
+    <form class="panel" id="split">
+      <h2>本週資料</h2>
+      <div class="fields">
+        <label class="wide">場地總費用（元）<input id="court" type="number" min="0" step="0.01" required></label>
+        <label>用球數（顆）<input id="shuttles" type="number" min="0" step="1" required></label>
+        <label>每顆球單價（元）<input id="price" type="number" min="0" step="0.01" required></label>
+        <label>總出席人數<input id="attendees" type="number" min="1" step="1" required aria-describedby="attendance-note"><small id="attendance-note">包含新人</small></label>
+        <label>新人數<input id="newcomers" type="number" min="0" step="1" value="0" required aria-describedby="newcomer-note"><small id="newcomer-note">第一次來打球的人</small></label>
+        <label class="wide">新人付原價的百分比（%）<input id="percent" type="number" min="0" max="100" step="0.01" value="80" required aria-describedby="discount-note"><small id="discount-note">80% 就是打 8 折，可每週調整。</small></label>
+      </div>
+      <button type="submit">計算分帳</button>
+    </form>
+    <section class="panel summary" aria-labelledby="result-title">
+      <h2 id="result-title">本週應收</h2>
+      <p id="status" role="status" tabindex="-1">填完本週資料後，即可計算。</p>
+      <div id="result" hidden>
+        <dl class="rates">
+          <div><dt>原價每人</dt><dd id="regular-due"></dd></div>
+          <div><dt>新人每人</dt><dd id="new-due"></dd></div>
+        </dl>
+        <dl class="breakdown">
+          <div><dt>球費</dt><dd id="shuttle-total"></dd></div>
+          <div><dt>本週總支出</dt><dd id="total"></dd></div>
+          <div><dt>出席者實收合計</dt><dd id="collected"></dd></div>
+          <div><dt>社費補貼（新人折扣）</dt><dd id="subsidy"></dd></div>
+          <div><dt>四捨五入尾差</dt><dd id="remainder"></dd></div>
+        </dl>
+        <p id="tail-note"></p>
+      </div>
+    </section>
   </div>
-
-  <footer>
-    <span>資料只存在這台裝置的瀏覽器，清除瀏覽資料就會消失。</span>
-    <div class="actions">
-      <button class="link-btn" type="button" id="newWeek">開始新的一週</button>
-      <span class="dot">·</span>
-      <button class="link-btn danger" type="button" id="resetAll">清除全部</button>
-    </div>
-  </footer>
-</div>
-<p class="sr-only" id="srSummary" aria-live="polite"></p>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
 <script>
-(function () {
-  'use strict';
+const byId = id => document.getElementById(id);
+const form = byId('split');
+const result = byId('result');
+const status = byId('status');
+const integerFormat = new Intl.NumberFormat('zh-TW');
 
-  var KEY = 'badminton-split-v1';
+// Convert validated decimal inputs to hundredths without floating-point rounding.
+function scaledInput(id, places) {
+  const [mantissa, exponent = '0'] = byId(id).value.toLowerCase().split('e');
+  const [whole, fraction = ''] = mantissa.split('.');
+  const digits = BigInt(whole + fraction);
+  if (digits === 0n) return 0n;
+  const shift = Number(exponent) + places - fraction.length;
+  return shift >= 0 ? digits * 10n ** BigInt(shift) : digits / 10n ** BigInt(-shift);
+}
 
-  function $(sel) { return document.querySelector(sel); }
+function round(numerator, denominator) {
+  return (numerator * 2n + denominator) / (denominator * 2n);
+}
 
-  var el = {
-    week: $('#week'),
-    court: $('#court'),
-    ballCount: $('#ballCount'),
-    ballPrice: $('#ballPrice'),
-    ballCost: $('#ballCost'),
-    addForm: $('#addForm'),
-    nameInput: $('#nameInput'),
-    list: $('#list'),
-    emptyList: $('#emptyList'),
-    demoBtn: $('#demoBtn'),
-    countN: $('#countN'),
-    courtPayer: $('#courtPayer'),
-    ballPayer: $('#ballPayer'),
-    courtPayerAmt: $('#courtPayerAmt'),
-    ballPayerAmt: $('#ballPayerAmt'),
-    payerHint: $('#payerHint'),
-    totalAmount: $('#totalAmount'),
-    breakdown: $('#breakdown'),
-    statN: $('#statN'),
-    statM: $('#statM'),
-    statPer: $('#statPer'),
-    roundNote: $('#roundNote'),
-    notice: $('#notice'),
-    resultsBody: $('#resultsBody'),
-    peopleList: $('#peopleList'),
-    transfers: $('#transfers'),
-    copyBtn: $('#copyBtn'),
-    newWeek: $('#newWeek'),
-    resetAll: $('#resetAll'),
-    toast: $('#toast'),
-    srSummary: $('#srSummary')
-  };
+function money(cents) {
+  const negative = cents < 0n;
+  const absolute = negative ? -cents : cents;
+  const fraction = absolute % 100n;
+  return `${negative ? '−' : ''}${integerFormat.format(absolute / 100n)}${fraction ? '.' + String(fraction).padStart(2, '0') : ''} 元`;
+}
 
-  var state = blank();
-  var seq = 0;
-  var saveTimer = null;
-  var toastTimer = null;
+form.addEventListener('input', () => {
+  byId('newcomers').setCustomValidity('');
+  byId('price').required = byId('shuttles').valueAsNumber !== 0;
+  if (!result.hidden) {
+    result.hidden = true;
+    status.textContent = '資料已更新，請重新計算。';
+  }
+});
 
-  function blank() {
-    return {
-      week: '',
-      court: '',
-      ballCount: '',
-      ballPrice: 80,
-      attendees: [],
-      courtPayerId: null,
-      ballPayerId: null
-    };
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const attendees = scaledInput('attendees', 0);
+  const newcomers = scaledInput('newcomers', 0);
+  if (newcomers > attendees) {
+    byId('newcomers').setCustomValidity('新人數不能超過總出席人數。');
+    byId('newcomers').reportValidity();
+    return;
   }
 
-  function newId() {
-    seq += 1;
-    return 'p' + seq + Math.random().toString(36).slice(2, 6);
-  }
+  const balls = scaledInput('shuttles', 0);
+  const shuttleTotal = balls === 0n ? 0n : balls * scaledInput('price', 2);
+  const total = scaledInput('court', 2) + shuttleTotal;
+  const percent = scaledInput('percent', 2);
+  const regularDue = round(total, attendees * 100n);
+  const newDue = round(total * percent, attendees * 1000000n);
+  const regulars = attendees - newcomers;
+  const collected = (regularDue * regulars + newDue * newcomers) * 100n;
+  const subsidy = round(total * newcomers * (10000n - percent), attendees * 10000n);
+  const remainder = total - collected - subsidy;
 
-  function money(n) {
-    return 'NT$' + Math.round(Number(n) || 0).toLocaleString('zh-TW');
-  }
-
-  function num(v) {
-    var n = Number(v);
-    return isFinite(n) && n > 0 ? n : 0;
-  }
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  function load() {
-    var raw = null;
-    try { raw = window.localStorage.getItem(KEY); } catch (e) { return; }
-    if (!raw) return;
-    var d = null;
-    try { d = JSON.parse(raw); } catch (e) { return; }
-    if (!d || typeof d !== 'object') return;
-
-    state.week = typeof d.week === 'string' ? d.week.slice(0, 60) : '';
-    state.court = (typeof d.court === 'string' || typeof d.court === 'number') ? String(d.court) : '';
-    state.ballCount = (typeof d.ballCount === 'string' || typeof d.ballCount === 'number') ? String(d.ballCount) : '';
-    state.ballPrice = (typeof d.ballPrice === 'string' || typeof d.ballPrice === 'number') ? String(d.ballPrice) : '80';
-    state.courtPayerId = typeof d.courtPayerId === 'string' ? d.courtPayerId : null;
-    state.ballPayerId = typeof d.ballPayerId === 'string' ? d.ballPayerId : null;
-
-    if (Array.isArray(d.attendees)) {
-      var seen = {};
-      var out = [];
-      d.attendees.slice(0, 100).forEach(function (a) {
-        if (!a || typeof a.name !== 'string') return;
-        var id = (typeof a.id === 'string' && a.id) ? a.id : newId();
-        if (seen[id]) return;
-        seen[id] = true;
-        out.push({ id: id, name: a.name.slice(0, 40), isNew: !!a.isNew });
-      });
-      state.attendees = out;
-    }
-  }
-
-  function normalize() {
-    var ids = {};
-    state.attendees.forEach(function (a) { ids[a.id] = true; });
-    var first = state.attendees.length ? state.attendees[0].id : null;
-    if (!ids[state.courtPayerId]) state.courtPayerId = first;
-    if (!ids[state.ballPayerId]) state.ballPayerId = first;
-  }
-
-  function persistNow() {
-    clearTimeout(saveTimer);
-    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-  }
-
-  function persist() {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(persistNow, 120);
-  }
-
-  function splitEven(total, people) {
-    if (!people.length) return [];
-    var base = Math.floor(total / people.length);
-    var rem = total - base * people.length;
-    return people.map(function (_, i) { return base + (i < rem ? 1 : 0); });
-  }
-
-  function settle(rows) {
-    var debtors = rows.filter(function (r) { return r.net < 0; })
-      .map(function (r) { return { name: r.name, left: -r.net }; })
-      .sort(function (a, b) { return b.left - a.left; });
-    var creditors = rows.filter(function (r) { return r.net > 0; })
-      .map(function (r) { return { name: r.name, left: r.net }; })
-      .sort(function (a, b) { return b.left - a.left; });
-    var out = [];
-    var i = 0, j = 0;
-    while (i < debtors.length && j < creditors.length) {
-      var amt = Math.min(debtors[i].left, creditors[j].left);
-      if (amt > 0) out.push({ from: debtors[i].name, to: creditors[j].name, amount: amt });
-      debtors[i].left -= amt;
-      creditors[j].left -= amt;
-      if (debtors[i].left === 0) i += 1;
-      if (creditors[j].left === 0) j += 1;
-    }
-    return out;
-  }
-
-  function calc() {
-    var court = Math.round(num(state.court));
-    var ballCount = num(state.ballCount);
-    var ballUnit = num(state.ballPrice);
-    var ballCost = Math.round(ballCount * ballUnit);
-    var total = court + ballCost;
-
-    var attendees = state.attendees;
-    var n = attendees.length;
-    var payers = attendees.filter(function (a) { return !a.isNew; });
-    var m = payers.length;
-
-    var shares = splitEven(total, payers);
-    var shareById = new Map();
-    payers.forEach(function (a, i) { shareById.set(a.id, shares[i]); });
-    attendees.forEach(function (a) { if (!shareById.has(a.id)) shareById.set(a.id, 0); });
-
-    var paidById = new Map();
-    attendees.forEach(function (a) { paidById.set(a.id, 0); });
-    var courtPayer = attendees.filter(function (a) { return a.id === state.courtPayerId; })[0] || attendees[0] || null;
-    var ballPayer = attendees.filter(function (a) { return a.id === state.ballPayerId; })[0] || attendees[0] || null;
-    if (courtPayer && court) paidById.set(courtPayer.id, paidById.get(courtPayer.id) + court);
-    if (ballPayer && ballCost) paidById.set(ballPayer.id, paidById.get(ballPayer.id) + ballCost);
-
-    var rows = attendees.map(function (a) {
-      var share = shareById.get(a.id) || 0;
-      var paid = paidById.get(a.id) || 0;
-      return {
-        id: a.id,
-        name: a.name.trim() || '（未命名）',
-        isNew: a.isNew,
-        share: share,
-        paid: paid,
-        net: paid - share,
-        wouldPay: n ? total / n : 0
-      };
-    });
-
-    var payerShares = payers.map(function (a) { return shareById.get(a.id) || 0; });
-    var perMin = payerShares.length ? Math.min.apply(null, payerShares) : 0;
-    var perMax = payerShares.length ? Math.max.apply(null, payerShares) : 0;
-
-    return {
-      court: court,
-      ballCount: ballCount,
-      ballUnit: ballUnit,
-      ballCost: ballCost,
-      total: total,
-      n: n,
-      m: m,
-      newcomers: n - m,
-      rows: rows,
-      transfers: settle(rows),
-      perMin: perMin,
-      perMax: perMax,
-      courtPayerId: courtPayer ? courtPayer.id : null,
-      ballPayerId: ballPayer ? ballPayer.id : null,
-      allNew: n > 0 && m === 0 && total > 0
-    };
-  }
-
-  function renderList() {
-    if (!state.attendees.length) {
-      el.list.innerHTML = '';
-      el.emptyList.hidden = false;
-      return;
-    }
-    el.emptyList.hidden = true;
-    el.list.innerHTML = state.attendees.map(function (a, i) {
-      var label = a.name.trim() || '（未命名）';
-      return '<li class="person-edit" data-id="' + a.id + '">' +
-        '<span class="idx">' + (i + 1) + '</span>' +
-        '<input class="name-input" type="text" maxlength="40" autocomplete="off" value="' + esc(a.name) + '" placeholder="名字" aria-label="第 ' + (i + 1) + ' 位名字">' +
-        '<label class="new-toggle" title="第一次來，本週免費">' +
-          '<input type="checkbox" class="new-check"' + (a.isNew ? ' checked' : '') + '>' +
-          '<span>新人</span>' +
-        '</label>' +
-        '<button type="button" class="remove" title="移除" aria-label="移除 ' + esc(label) + '">×</button>' +
-      '</li>';
-    }).join('');
-  }
-
-  function renderPayers() {
-    var options = state.attendees.map(function (a) {
-      return '<option value="' + a.id + '">' + esc(a.name.trim() || '（未命名）') + '</option>';
-    }).join('');
-    [el.courtPayer, el.ballPayer].forEach(function (sel) {
-      sel.disabled = !state.attendees.length;
-      sel.innerHTML = state.attendees.length ? options : '<option value="">—</option>';
-    });
-    if (state.attendees.length) {
-      el.courtPayer.value = state.courtPayerId;
-      el.ballPayer.value = state.ballPayerId;
-    }
-  }
-
-  function renderResults() {
-    var c = calc();
-    var perText = '—';
-
-    el.countN.textContent = c.n;
-    el.ballCost.textContent = money(c.ballCost);
-    el.courtPayerAmt.textContent = money(c.court);
-    el.ballPayerAmt.textContent = money(c.ballCost);
-    el.totalAmount.textContent = money(c.total);
-    el.breakdown.textContent = '場地 ' + money(c.court) + ' ＋ 球 ' + c.ballCount + ' 顆 × ' + money(c.ballUnit) + (c.ballCost ? '（' + money(c.ballCost) + '）' : '');
-
-    el.statN.textContent = c.n;
-    el.statM.textContent = c.m;
-    if (c.m > 0) {
-      perText = money(Math.round(c.total / c.m));
-      el.statPer.title = '實際為 ' + c.perMin.toLocaleString('zh-TW') + '–' + c.perMax.toLocaleString('zh-TW') + ' 元';
-      if (c.perMin !== c.perMax) {
-        el.roundNote.hidden = false;
-        el.roundNote.textContent = '尾差 ' + (c.perMax - c.perMin) + ' 元：' + c.m + ' 人分攤 ' + c.perMin.toLocaleString('zh-TW') + '–' + c.perMax.toLocaleString('zh-TW') + ' 元';
-      } else {
-        el.roundNote.hidden = true;
-      }
-    } else {
-      el.statPer.title = '';
-      el.roundNote.hidden = true;
-    }
-    el.statPer.textContent = perText;
-
-    var notice = '';
-    var kind = 'info';
-    if (!c.n) {
-      notice = '加入出席者後，這裡會自動算出每人要付多少。';
-    } else if (c.allNew) {
-      notice = '這週全部都是新人，沒有人分攤費用；總額需由社費或主辦吸收。';
-      kind = 'warn';
-    } else if (c.newcomers > 0 && c.total > 0) {
-      notice = c.newcomers + ' 位新人首次免費，費用由其他 ' + c.m + ' 人平均分攤。';
-    }
-    if (notice) {
-      el.notice.textContent = notice;
-      el.notice.className = 'notice ' + kind;
-      el.notice.hidden = false;
-    } else {
-      el.notice.hidden = true;
-      el.notice.textContent = '';
-    }
-
-    var hint;
-    if (!c.n) {
-      hint = '先加入出席者，才能指定誰先墊錢。';
-    } else if (c.total === 0) {
-      hint = '填好上面的費用後，這裡會顯示墊款與轉帳。';
-    } else if (c.court > 0 && c.ballCost > 0 && c.courtPayerId === c.ballPayerId) {
-      hint = '同一人先墊了全部 ' + money(c.total) + '。';
-    } else if (c.court > 0 && c.ballCost > 0) {
-      hint = '場地費與球費分別由兩人先墊，共 ' + money(c.total) + '。';
-    } else {
-      hint = '本週墊款共 ' + money(c.total) + '。';
-    }
-    el.payerHint.textContent = hint;
-
-    el.resultsBody.hidden = !c.n;
-    el.copyBtn.disabled = !c.n;
-
-    if (c.n) {
-      el.peopleList.innerHTML = c.rows.map(function (r) {
-        var badge = r.isNew ? '<span class="badge new">新人 · 首次免費</span>' : '';
-        var share;
-        if (r.isNew) {
-          share = (c.total > 0 && c.m > 0)
-            ? '<small>應付</small><s>' + money(Math.round(r.wouldPay)) + '</s><b>免費</b>'
-            : '<small>應付</small><b>NT$0</b>';
-        } else {
-          share = '<small>應付</small><b>' + money(r.share) + '</b>';
-        }
-        var paid = r.paid > 0 ? '<span>已墊 ' + money(r.paid) + '</span>' : '<span>未墊款</span>';
-        var net = r.net > 0
-          ? '<span class="net pos">應收 ' + money(r.net) + '</span>'
-          : (r.net < 0 ? '<span class="net neg">應付 ' + money(-r.net) + '</span>' : '<span class="net">已結清</span>');
-        return '<li class="person"><div class="p-name-row"><span class="p-name">' + esc(r.name) + '</span>' + badge +
-          '<span class="p-share">' + share + '</span></div><div class="p-meta">' + paid + net + '</div></li>';
-      }).join('');
-
-      if (c.transfers.length) {
-        el.transfers.innerHTML = c.transfers.map(function (t) {
-          return '<li><span class="t-name">' + esc(t.from) + '</span><span class="t-arrow">→</span><span class="t-name">' +
-            esc(t.to) + '</span><b>' + money(t.amount) + '</b></li>';
-        }).join('');
-      } else {
-        var emptyMsg = c.allNew
-          ? '沒有可分攤的對象，暫無轉帳。'
-          : (c.total > 0 ? '大家都結清了 🎉' : '目前沒有需要轉帳的金額。');
-        el.transfers.innerHTML = '<li class="settled">' + emptyMsg + '</li>';
-      }
-    }
-
-    el.srSummary.textContent = '總費用 ' + money(c.total) + '，出席 ' + c.n + ' 人，' + c.m + ' 人分攤。';
-    document.title = (c.n ? money(c.total) + '｜' : '') + '羽球社分帳';
-  }
-
-  function renderAll() {
-    renderList();
-    renderPayers();
-    renderResults();
-  }
-
-  function syncInputs() {
-    el.week.value = state.week || '';
-    el.court.value = state.court == null ? '' : state.court;
-    el.ballCount.value = state.ballCount == null ? '' : state.ballCount;
-    el.ballPrice.value = state.ballPrice == null ? '' : state.ballPrice;
-    renderPayers();
-  }
-
-  function buildSummary() {
-    var c = calc();
-    var lines = [];
-    var title = '🏸 羽球社分帳' + (state.week.trim() ? ' ' + state.week.trim() : '');
-    lines.push(title);
-    lines.push('場地 ' + money(c.court) + ' ＋ 球 ' + c.ballCount + ' 顆 × ' + money(c.ballUnit) + '（' + money(c.ballCost) + '）');
-    lines.push('總計 ' + money(c.total) + '｜出席 ' + c.n + ' 人' + (c.newcomers ? '（新人 ' + c.newcomers + ' 人首次免費）' : ''));
-    lines.push('');
-    lines.push('【每人應付】');
-    c.rows.forEach(function (r) {
-      lines.push(r.name + '：' + (r.isNew ? '免費（新人）' : money(r.share)));
-    });
-    if (c.allNew) lines.push('（本週全是新人，費用未分攤）');
-    var paidRows = c.rows.filter(function (r) { return r.paid > 0; });
-    if (paidRows.length) {
-      lines.push('');
-      lines.push('【墊款】');
-      paidRows.forEach(function (r) { lines.push(r.name + '：' + money(r.paid)); });
-    }
-    if (c.transfers.length) {
-      lines.push('');
-      lines.push('【轉帳】');
-      c.transfers.forEach(function (t) {
-        lines.push(t.from + ' → ' + t.to + '：' + money(t.amount));
-      });
-    }
-    return lines.join('\n');
-  }
-
-  function toast(msg) {
-    el.toast.textContent = msg;
-    el.toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 2200);
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
-    }
-    return Promise.resolve(fallbackCopy(text));
-  }
-
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '0';
-    ta.style.left = '0';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    ta.setSelectionRange(0, text.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    ta.remove();
-    return ok;
-  }
-
-  function bindNumber(input, key) {
-    input.addEventListener('input', function () {
-      state[key] = input.value;
-      persist();
-      renderResults();
-    });
-    input.addEventListener('blur', function () {
-      if (input.value !== '' && !(Number(input.value) >= 0)) {
-        input.value = '0';
-        state[key] = '0';
-        persist();
-        renderResults();
-      }
-    });
-  }
-
-  function bindEvents() {
-    el.week.addEventListener('input', function () {
-      state.week = el.week.value;
-      persist();
-    });
-
-    bindNumber(el.court, 'court');
-    bindNumber(el.ballCount, 'ballCount');
-    bindNumber(el.ballPrice, 'ballPrice');
-
-    el.addForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var raw = el.nameInput.value;
-      var names = raw.split(/[\n,，、;；]+/).map(function (s) { return s.trim(); }).filter(Boolean);
-      if (!names.length) {
-        el.nameInput.focus();
-        return;
-      }
-      var added = 0;
-      var dup = 0;
-      names.forEach(function (name) {
-        var clean = name.slice(0, 40);
-        var exists = state.attendees.some(function (a) { return a.name.trim() === clean; });
-        if (exists) {
-          dup += 1;
-          return;
-        }
-        state.attendees.push({ id: newId(), name: clean, isNew: false });
-        added += 1;
-      });
-      if (!state.courtPayerId && state.attendees.length) state.courtPayerId = state.attendees[0].id;
-      if (!state.ballPayerId && state.attendees.length) state.ballPayerId = state.attendees[0].id;
-      normalize();
-      el.nameInput.value = '';
-      persist();
-      renderAll();
-      if (added) toast('已加入 ' + added + ' 人');
-      else if (dup) toast('這些名字已在名單中');
-      el.nameInput.focus();
-    });
-
-    el.list.addEventListener('input', function (e) {
-      var input = e.target.closest ? e.target.closest('.name-input') : null;
-      if (!input) return;
-      var li = input.closest('[data-id]');
-      if (!li) return;
-      var id = li.getAttribute('data-id');
-      var a = state.attendees.filter(function (x) { return x.id === id; })[0];
-      if (!a) return;
-      a.name = input.value.slice(0, 40);
-      persist();
-      renderPayers();
-      renderResults();
-    });
-
-    el.list.addEventListener('change', function (e) {
-      var chk = e.target.closest ? e.target.closest('.new-check') : null;
-      if (!chk) return;
-      var li = chk.closest('[data-id]');
-      if (!li) return;
-      var id = li.getAttribute('data-id');
-      var a = state.attendees.filter(function (x) { return x.id === id; })[0];
-      if (!a) return;
-      a.isNew = chk.checked;
-      persist();
-      renderResults();
-    });
-
-    el.list.addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('.remove') : null;
-      if (!btn) return;
-      var li = btn.closest('[data-id]');
-      if (!li) return;
-      var id = li.getAttribute('data-id');
-      var a = state.attendees.filter(function (x) { return x.id === id; })[0];
-      state.attendees = state.attendees.filter(function (x) { return x.id !== id; });
-      normalize();
-      persist();
-      renderAll();
-      if (a) toast('已移除 ' + (a.name.trim() || '此人'));
-    });
-
-    el.courtPayer.addEventListener('change', function () {
-      state.courtPayerId = el.courtPayer.value || null;
-      persist();
-      renderResults();
-    });
-
-    el.ballPayer.addEventListener('change', function () {
-      state.ballPayerId = el.ballPayer.value || null;
-      persist();
-      renderResults();
-    });
-
-    el.copyBtn.addEventListener('click', function () {
-      if (!state.attendees.length) return;
-      copyText(buildSummary()).then(function (ok) {
-        toast(ok ? '已複製，可以貼到群組了' : '複製失敗，請手動選取文字');
-      });
-    });
-
-    el.demoBtn.addEventListener('click', function () {
-      var d = new Date();
-      var days = ['日', '一', '二', '三', '四', '五', '六'];
-      var names = ['小王', '小美', '阿宏', '阿華', '志明', '雅婷', '大雄', '怡君'];
-      state.week = (d.getMonth() + 1) + '/' + d.getDate() + '（' + days[d.getDay()] + '）';
-      state.court = '2800';
-      state.ballCount = '6';
-      state.ballPrice = '80';
-      state.attendees = names.map(function (name, i) {
-        return { id: newId(), name: name, isNew: i >= 6 };
-      });
-      state.courtPayerId = state.attendees[0].id;
-      state.ballPayerId = state.attendees[1].id;
-      normalize();
-      persistNow();
-      syncInputs();
-      renderAll();
-      toast('已載入示範資料，數字都可以改');
-    });
-
-    el.newWeek.addEventListener('click', function () {
-      if (!window.confirm('開始新的一週？\n\n會清除這週的費用、球數與新人標記，出席名單和球單價會保留。')) return;
-      state.week = '';
-      state.court = '';
-      state.ballCount = '';
-      state.attendees.forEach(function (a) { a.isNew = false; });
-      normalize();
-      persistNow();
-      syncInputs();
-      renderAll();
-      toast('已開始新的一週');
-    });
-
-    el.resetAll.addEventListener('click', function () {
-      if (!window.confirm('清除所有資料？\n\n包含出席名單、費用與墊款設定，無法復原。')) return;
-      try { window.localStorage.removeItem(KEY); } catch (e) {}
-      state = blank();
-      persistNow();
-      syncInputs();
-      renderAll();
-      toast('已清除全部資料');
-    });
-  }
-
-  load();
-  normalize();
-  syncInputs();
-  bindEvents();
-  renderAll();
-})();
+  byId('regular-due').textContent = regulars ? money(regularDue * 100n) : '無出席者';
+  byId('new-due').textContent = newcomers ? money(newDue * 100n) : '無出席者';
+  byId('shuttle-total').textContent = money(shuttleTotal);
+  byId('total').textContent = money(total);
+  byId('collected').textContent = money(collected);
+  byId('subsidy').textContent = money(subsidy);
+  byId('remainder').textContent = money(remainder);
+  byId('tail-note').textContent = remainder > 0n ? '正尾差表示還差這個金額。'
+    : remainder < 0n ? '負尾差表示實收加補貼超過總支出。'
+    : '實收加補貼剛好等於總支出。';
+  result.hidden = false;
+  status.textContent = '每人應付金額已四捨五入到整元，社費補貼計算到小數點後兩位。';
+  status.focus();
+});
 </script>
 </body>
 </html>
